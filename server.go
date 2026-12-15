@@ -178,7 +178,9 @@ func handleInfo(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleIntegrate(w http.ResponseWriter, r *http.Request) {
-	var req struct{ Action string `json:"action"` }
+	var req struct {
+		Action string `json:"action"`
+	}
 	if !readBody(w, r, &req) {
 		return
 	}
@@ -200,7 +202,9 @@ func handleIntegrate(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleRead(w http.ResponseWriter, r *http.Request) {
-	var req struct{ Path string `json:"path"` }
+	var req struct {
+		Path string `json:"path"`
+	}
 	if !readBody(w, r, &req) || strings.TrimSpace(req.Path) == "" {
 		writeErr(w, "missing path")
 		return
@@ -244,7 +248,9 @@ func handleOpenDialog(w http.ResponseWriter, r *http.Request) {
 }
 
 func handleSaveDialog(w http.ResponseWriter, r *http.Request) {
-	var req struct{ Name string `json:"name"` }
+	var req struct {
+		Name string `json:"name"`
+	}
 	readBody(w, r, &req)
 	path, err := saveFn(req.Name)
 	if err != nil {
