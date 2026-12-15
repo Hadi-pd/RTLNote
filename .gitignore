@@ -1,0 +1,9 @@
+# build outputs
+*.exe
+*.syso
+parsnote
+
+# local artifacts
+__debug*
+.DS_Store
+Thumbs.db
