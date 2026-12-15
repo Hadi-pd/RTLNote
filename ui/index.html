@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTLNote</title>
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<div id="app">
+  <div id="menubar" role="menubar"></div>
+
+  <div id="tabbar">
+    <div id="tabs"></div>
+    <button id="btn-newtab" title="New tab (Ctrl+N)">+</button>
+  </div>
+
+  <div id="main">
+    <div id="gutter" hidden></div>
+    <div id="editor-stack">
+      <div id="editor-wrap">
+        <pre id="hl" aria-hidden="true"><code id="hlcode"></code></pre>
+        <textarea id="edit" spellcheck="false" autocomplete="off" autocorrect="off"
+                  autocapitalize="off" wrap="off"></textarea>
+      </div>
+      <div id="preview" hidden></div>
+      <div id="findbar" hidden>
+        <div class="frow">
+          <input id="f-find" type="text" placeholder="Find" spellcheck="false" autocomplete="off">
+          <span id="f-count"></span>
+          <button id="f-prev" class="icon" title="Previous (Shift+F3)">&#8593;</button>
+          <button id="f-next" class="icon" title="Next (F3)">&#8595;</button>
+          <label class="ftog" title="Match case"><input type="checkbox" id="f-case"><span>Aa</span></label>
+          <label class="ftog" title="Regular expression"><input type="checkbox" id="f-regex"><span>.*</span></label>
+          <button id="f-close" class="icon" title="Close (Esc)">&#10005;</button>
+        </div>
+        <div class="frow" id="f-reprow">
+          <input id="f-replace" type="text" placeholder="Replace with" spellcheck="false" autocomplete="off">
+          <button id="f-repbtn">Replace</button>
+          <button id="f-repallbtn">Replace all</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="statusbar">
+    <button id="st-mode" title="Switch between plain text and code mode">Plain</button>
+    <button id="st-dir" title="Text direction (Auto detects Persian per paragraph)">Dir: Auto</button>
+    <button id="st-wrap" title="Toggle word wrap">Wrap: On</button>
+    <button id="st-preview" title="Toggle Markdown preview (Ctrl+M)">Preview</button>
+    <span class="sep"></span>
+    <span id="st-pos">Ln 1, Col 1</span>
+    <span class="sep"></span>
+    <span id="st-count">0 chars · 0 words</span>
+    <span class="spacer"></span>
+    <span id="st-enc">UTF-8 · LF</span>
+    <span class="sep"></span>
+    <button id="st-zoomout" class="icon" title="Zoom out (Ctrl+-)">&#8722;</button>
+    <span id="st-zoom">100%</span>
+    <button id="st-zoomin" class="icon" title="Zoom in (Ctrl++)">+</button>
+  </div>
+
+  <div id="modal-root" hidden>
+    <div id="modal-backdrop"></div>
+    <div id="modal-box" role="dialog">
+      <div id="modal-title"></div>
+      <div id="modal-body"></div>
+      <div id="modal-buttons"></div>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+</div>
+<script src="static/app.js"></script>
+</body>
+</html>
