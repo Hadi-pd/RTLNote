@@ -72,7 +72,7 @@ func integrateRemove() error {
 	for _, ext := range ctxExts {
 		base := `HKCU\Software\Classes\` + ext
 		runReg("delete", base+`\shell\`+ctxVerb, "/f")
-		runReg("delete", base+`\OpenWithProgids", "/v", progID, "/f")
+		runReg("delete", base+`\OpenWithProgids`, "/v", progID, "/f")
 	}
 	return nil
 }
